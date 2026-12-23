@@ -3,10 +3,12 @@
 namespace Mia\Core\Helper;
 
 use Google\Cloud\Tasks\V2\AppEngineHttpRequest;
-use Google\Cloud\Tasks\V2\CloudTasksClient;
+use Google\Cloud\Tasks\V2\Client\CloudTasksClient;
 use Google\Cloud\Tasks\V2\HttpMethod;
 use Google\Cloud\Tasks\V2\Task;
 use Google\Cloud\Tasks\V2\HttpRequest;
+use Google\Cloud\Tasks\V2\CreateTaskRequest;
+use Google\Cloud\Tasks\V2\DeleteTaskRequest;
 use Google\Protobuf\Timestamp;
 
 /**
@@ -47,7 +49,7 @@ class GoogleTasksHelper
         }
     }
 
-    public function addTaskHttp($queueId, $url, $params, \DateTime $scheduleTime = null)
+    public function addTaskHttp($queueId, $url, $params, ?\DateTime $scheduleTime = null)
     {
         // Create an App Engine Http Request Object.
         $httpRequest = new HttpRequest();
@@ -71,10 +73,10 @@ class GoogleTasksHelper
         $queueName = $this->client->queueName($this->projectId, $this->locationId, $queueId);
 
         // Send request and print the task name.
-        return $this->client->createTask($queueName, $task);
+        return $this->client->createTask(CreateTaskRequest::build($queueName, $task));
     }
 
-    public function addTask($queueId, $path, $params, $service = null, \DateTime $scheduleTime = null)
+    public function addTask($queueId, $path, $params, $service = null, ?\DateTime $scheduleTime = null)
     {
         // Create an App Engine Http Request Object.
         $httpRequest = new AppEngineHttpRequest();
@@ -110,7 +112,7 @@ class GoogleTasksHelper
         $queueName = $this->client->queueName($this->projectId, $this->locationId, $queueId);
 
         // Send request and print the task name.
-        return $this->client->createTask($queueName, $task);
+        return $this->client->createTask(CreateTaskRequest::build($queueName, $task));
     }
     /**
      * Remove task
@@ -119,7 +121,7 @@ class GoogleTasksHelper
      */
     public function removeTask($taskId)
     {
-        return $this->client->deleteTask($taskId);
+        return $this->client->deleteTask(DeleteTaskRequest::build($taskId));
     }
 
     /**
