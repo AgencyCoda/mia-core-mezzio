@@ -9,16 +9,16 @@
         "homepage": "https://agencycoda.com"
     }],
     "require": {
-        "php": ">=7.3",
+        "php": "^8.5",
         "psr/container": "^1.0",
         "psr/http-message": "^1.0.1",
         "psr/http-server-middleware": "^1.0",
-        "laminas/laminas-diactoros": "^2.5",
-        "google/cloud-error-reporting": "^0.18.2",
-        "google/cloud-logging": "^1.21",
-        "google/cloud-storage": "^1.23",
+        "laminas/laminas-diactoros": "^3.0",
+        "google/cloud-error-reporting": "^0.28",
+        "google/cloud-logging": "^2.0",
+        "google/cloud-storage": "^2.0",
         "zircote/swagger-php": "^3.1",
-        "google/cloud-tasks": "^1.9"
+        "google/cloud-tasks": "^2.0"
     },
     "autoload": {
         "psr-4": {
